@@ -1,0 +1,24 @@
+name: FoodExpress CI Pipeline
+
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+     - name: get Repository Code
+       uses: action/checkout@v4
+
+     - name: Docker Version
+       run: docker --version
+
+     - name: Build FoodExpress
+       run: docker compose
+ 
+   
+      
